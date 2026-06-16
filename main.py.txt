@@ -1,0 +1,36 @@
+const fs = require("fs-extra");
+const axios = require("axios");
+const path = require("path");
+
+module.exports.config = {
+  name: "lock",
+  version: "2.5.0",
+  hasPermssion: 1,
+  credits: "❤️ 𓆩̬̬̬̬̬̬̬̬̬̬̬̯̯̯̑̑̑̑̑̑̑̑̑̑̑̑̑ MR SURAJ ❤️",
+  description: "Strictly lock Group Name, Photo, Nicknames, Theme and Emoji",
+  commandCategory: "group",
+  usages: "[name/photo/nickname/theme/all/off]",
+  cooldowns: 5
+};
+
+if (!global.lockData) global.lockData = {};
+
+module.exports.run = async function ({ api, event, args }) {
+  const { threadID, messageID } = event;
+  const action = args[0]?.toLowerCase();
+
+  // Menu options agar user sirf command likhe
+  if (!action) {
+    return api.sendMessage(
+      "🛡️ **Group Lock Security** 🛡️\n" +
+      "━━━━━━━━━━━━━━━━━━\n" +
+      "Type karein niche diye gaye options:\n\n" +
+      "🔹 `lockgroup name` : Lock Group Name\n" +
+      "🔹 `lockgroup photo` : Lock Group Photo\n" +
+      "🔹 `lockgroup nickname` : Lock All Nicknames\n" +
+      "🔹 `lockgroup theme` : Lock Theme/Emoji\n" +
+      "🔹 `lockgroup all` : Lock Everything (A to Z)\n" +
+      "🔹 `lockgroup off` : Unlock Everything\n" +
+      "━━━━━━━━━━━━━━━━━━", threadID, messageID);
+  }
+
